@@ -2,7 +2,7 @@
 // interface, and ModelUsers, which does it for an Orbit model by its fields
 // (email, password, emailVerifiedAt, and the two-factor columns).
 import "std"
-import "grav-orbit"
+import { Model, Query, TableMap } from "grav-orbit"
 use orbit.*
 
 namespace apogee {

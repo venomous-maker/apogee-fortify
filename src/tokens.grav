@@ -3,7 +3,7 @@
 // for `expireMinutes`, one per address, and not reissued within
 // `throttleSeconds` (so the form cannot be used to flood someone's inbox).
 import "std"
-import "grav-orbit"
+import { Blueprint, DB, Migration, Model, Query, Schema, TableMap } from "grav-orbit"
 use orbit.*
 
 namespace apogee {
