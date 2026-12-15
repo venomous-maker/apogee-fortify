@@ -6,6 +6,8 @@ compiler versions it builds with.
 
 ## Unreleased
 
+## 0.1.4 (2026-12-15)
+
 - Dependencies moved to their new releases: apogee-validation 0.3.0, apogee-session 0.2.5, apogee-auth 0.2.5, apogee-package 0.1.4, apogee-crypt 0.2.4.
 
 ## 0.1.3 (2026-12-09)
