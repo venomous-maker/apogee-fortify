@@ -6,6 +6,13 @@ compiler versions it builds with.
 
 ## Unreleased
 
+- Uses the releases that fix the issues reported by @Steiner-254: apogee-http 0.5.0,
+  apogee-validation 0.4.0, apogee-mail 0.5.0, grav-db 0.4.1 and grav-orbit 0.4.0.
+
+### Requirements
+
+- Needs grav 1.17.0 or later.
+
 ## 0.1.4 (2026-12-15)
 
 - Dependencies moved to their new releases: apogee-validation 0.3.0, apogee-session 0.2.5, apogee-auth 0.2.5, apogee-package 0.1.4, apogee-crypt 0.2.4.
