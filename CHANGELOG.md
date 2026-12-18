@@ -6,6 +6,8 @@ compiler versions it builds with.
 
 ## Unreleased
 
+## 0.2.0 (2026-12-18)
+
 - Uses the releases that fix the issues reported by @Steiner-254: apogee-http 0.5.0,
   apogee-validation 0.4.0, apogee-mail 0.5.0, grav-db 0.4.1 and grav-orbit 0.4.0.
 
