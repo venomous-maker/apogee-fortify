@@ -6,6 +6,8 @@ compiler versions it builds with.
 
 ## Unreleased
 
+- Needs grav 1.24.0 or later, and the new releases of the packages it depends on.
+
 ## 0.2.0 (2026-12-18)
 
 - Uses the releases that fix the issues reported by @Steiner-254: apogee-http 0.5.0,
