@@ -6,6 +6,13 @@ compiler versions it builds with.
 
 ## Unreleased
 
+### Security
+
+- **Signing in no longer tells which accounts exist.** An unknown email was refused without
+  checking a password, so the time of a refusal told an attacker whether the address had an
+  account. Now it costs one password check too, as a wrong password does
+  (`Passwords.checkNobody`, from apogee-auth 0.3.1).
+
 ## 0.3.0 (2026-12-29)
 
 - Needs grav 1.24.0 or later, and the new releases of the packages it depends on.
