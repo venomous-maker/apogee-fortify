@@ -104,6 +104,28 @@ test "login, its throttle, and logout" {
     assert(Str.contains(r.http.body(), "Too many sign-in attempts"))
 }
 
+test "an unknown email takes as long to refuse as a wrong password" {
+    let c = app()
+    Passwords.iterations = 200000                                         // (slow enough to measure)
+    c.postJson("/register", {"name": "Ann", "email": "ann@example.test", "password": "secret pass", "password_confirmation": "secret pass"})
+    c.postJson("/logout", null).assertOk()
+    let timed = fn(email: string) -> long {
+        let best: long = 1000000
+        for (_i in 0..3) {
+            let t0 = Time.monotonicMs()
+            c.postJson("/login", {"email": email, "password": "nope"}).assertUnprocessable()
+            let ms = Time.monotonicMs() - t0
+            if (ms < best) { best = ms }
+        }
+        return best
+    }
+    let wrong = timed("ann@example.test")
+    let nobody = timed("eve@example.test")
+    assert(wrong >= 4, "a wrong password costs a check (${wrong} ms)")
+    assert(nobody * 2 >= wrong, "an unknown email took ${nobody} ms, a wrong password ${wrong} ms")
+    Passwords.iterations = 1000
+}
+
 test "password reset by email" {
     let c = app()
     c.postJson("/register", {"name": "Cy", "email": "cy@example.test", "password": "first pass", "password_confirmation": "first pass"})
