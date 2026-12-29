@@ -142,7 +142,13 @@ namespace apogee {
                 throw Fortify.fail("email", "Too many sign-in attempts. Try again in " + str(Fortify.limiter.availableIn(key, 60)) + " seconds.");
             }
             let user = us.findByEmail(email);
-            if (user == null || !Passwords.check(req.string("password"), us.passwordHash(user))) {
+            // (an unknown address costs a password check too, so the answer's time does not tell
+            // whether it has an account)
+            if (user == null) {
+                Passwords.checkNobody(req.string("password"));
+                throw Fortify.fail("email", "These credentials do not match our records.");
+            }
+            if (!Passwords.check(req.string("password"), us.passwordHash(user))) {
                 throw Fortify.fail("email", "These credentials do not match our records.");
             }
             if (Passwords.needsRehash(us.passwordHash(user))) { us.setPasswordHash(user, Passwords.make(req.string("password"))); }
